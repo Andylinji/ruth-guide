@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>路得记：忠诚与救赎的故事 | 简介与导读</title>
+    <meta name="description" content="温暖、朴实、充满盼望的《路得记》导读：主题词 Hesed（慈爱/忠诚）、Goel（救赎亲属）、神的眷顾；四章结构、经文引述、背景与思考问题。" />
+    <link rel="canonical" href="#" />
+    <meta name="theme-color" content="#D4A373" />
+
+    <script>
+      (function() {
+        try {
+          const stored = localStorage.getItem('theme');
+          const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = stored ? stored === 'dark' : systemPrefersDark;
+          if (isDark) document.documentElement.classList.add('dark');
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#0f1115' : '#D4A373');
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function() {
+        const overlay = document.getElementById('lightbox');
+        const imgEl = document.getElementById('lightbox-img');
+        const captionEl = document.getElementById('lightbox-caption');
+        const closeBtn = document.getElementById('lightbox-close');
+        if (!overlay || !imgEl || !closeBtn) return;
+        let lastTrigger = null;
+
+        function openLightbox(src, caption, trigger) {
+          lastTrigger = trigger || null;
+          imgEl.src = src;
+          captionEl.textContent = caption || '';
+          overlay.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        }
+
+        function closeLightbox() {
+          overlay.classList.add('hidden');
+          imgEl.removeAttribute('src');
+          captionEl.textContent = '';
+          document.body.style.overflow = '';
+          if (lastTrigger) lastTrigger.focus();
+        }
+
+        document.querySelectorAll('img[data-lightbox="true"]').forEach((img) => {
+          img.addEventListener('click', () => {
+            const src = img.getAttribute('src');
+            const caption = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || img.alt || '';
+            openLightbox(src, caption, img);
+          });
+          img.setAttribute('tabindex', '0');
+          img.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              const src = img.getAttribute('src');
+              const caption = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || img.alt || '';
+              openLightbox(src, caption, img);
+            }
+          });
+        });
+
+        closeBtn.addEventListener('click', closeLightbox);
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) closeLightbox(); });
+        window.addEventListener('keydown', (e) => { if (!overlay.classList.contains('hidden') && e.key === 'Escape') closeLightbox(); });
+      })();
+    </script>
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="路得记：忠诚与救赎的故事 | 简介与导读" />
+    <meta property="og:description" content="从摩押到伯利恒，一段跨越民族与命运的旅程。关键词：忠诚、怜悯、救赎、眷顾。" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+              serif: ['"Noto Serif SC"', 'serif']
+            },
+            colors: {
+              primary: '#D4A373',
+              secondary: '#2F4F4F',
+              cream: '#FAF3E0',
+              deep: '#4E342E'
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      html { scroll-behavior: smooth; }
+      :root { color-scheme: light dark; }
+      /* 让锚点滚动时考虑固定导航的高度 */
+      section[id] { scroll-margin-top: 96px; }
+      @media print {
+        @page { margin: 12mm; }
+        body { background: #fff !important; color: #000 !important; }
+        header, footer, #hero { display: none !important; }
+        a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.9em; }
+        section { page-break-inside: avoid; }
+        #content { column-count: 2; column-gap: 12mm; }
+        h1, h2, h3 { font-family: "Noto Serif SC", serif; color: #000; }
+        h2 { break-after: avoid; margin-top: 6mm; }
+        figure, blockquote { break-inside: avoid; }
+        .no-print { display: none !important; }
+        .print-only { display: block !important; }
+      }
+    </style>
+
+    <!-- JSON-LD: BreadcrumbList -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "首页", "item": "#hero"},
+          {"@type": "ListItem", "position": 2, "name": "快速导读", "item": "#overview"},
+          {"@type": "ListItem", "position": 3, "name": "章节结构", "item": "#structure"}
+        ]
+      }
+    </script>
+  </head>
+  <body class="font-sans leading-relaxed bg-cream text-deep antialiased dark:bg-[#0f1115] dark:text-[#E6E1DC]">
+    <a href="#overview" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 bg-white text-deep px-3 py-2 rounded shadow">跳到主要内容</a>
+
+    <!-- 顶部导航 -->
+    <header class="fixed top-0 inset-x-0 z-40 backdrop-blur bg-cream/80 border-b border-primary/20 dark:bg-[#0f1115]/80 dark:border-white/10">
+      <nav aria-label="主导航" class="mx-auto max-w-6xl px-4">
+        <div class="h-16 flex items-center justify-between">
+          <a href="#hero" class="flex items-center gap-2 font-serif text-xl font-bold text-deep">
+            <span class="inline-block h-6 w-1.5 bg-primary"></span>
+            路得记导读
+          </a>
+          <ul class="hidden md:flex items-center gap-6 text-sm" id="main-nav">
+            <li><a class="nav-link hover:text-secondary" href="#overview">快速导读</a></li>
+            <li><a class="nav-link hover:text-secondary" href="#characters">主要人物</a></li>
+            <li><a class="nav-link hover:text-secondary" href="#themes">背景与主题</a></li>
+            <li><a class="nav-link hover:text-secondary" href="#structure">章节结构</a></li>
+            <li><a class="nav-link hover:text-secondary" href="#verses">重点经文</a></li>
+            <li><a class="nav-link hover:text-secondary" href="#questions">思考问题</a></li>
+            <li><a class="nav-link hover:text-secondary" href="#geoculture">地理与文化</a></li>
+            <li><a class="nav-link hover:text-secondary" href="#genealogy">家谱与关联</a></li>
+            <li><a class="nav-link hover:text-secondary" href="#resources">延伸阅读</a></li>
+            <li>
+              <button id="theme-toggle" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-primary/40 text-deep hover:bg-primary/20 focus:outline-none focus:ring-2 focus:ring-primary dark:text-[#E6E1DC] dark:border-white/10 dark:hover:bg-white/10" aria-pressed="false" aria-label="切换明暗模式">
+                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1m7 9a7 7 0 1 1-14 0a7 7 0 0 1 14 0M5.64 5.64a1 1 0 0 1 1.41 0l1.42 1.42a1 1 0 1 1-1.42 1.41L5.64 7.05a1 1 0 0 1 0-1.41m12.02 0a1 1 0 0 1 0 1.41l-1.42 1.42a1 1 0 1 1-1.41-1.42l1.42-1.41a1 1 0 0 1 1.41 0M4 13H2a1 1 0 1 1 0-2h2a1 1 0 1 1 0 2m20 0h-2a1 1 0 1 1 0-2h2a1 1 0 1 1 0 2M7.05 18.36a1 1 0 0 1 1.41 0l1.42 1.42a1 1 0 1 1-1.42 1.41L7.05 19.77a1 1 0 0 1 0-1.41m9.9 0l1.42 1.41a1 1 0 1 1-1.41 1.42l-1.42-1.42a1 1 0 1 1 1.41-1.41M13 20v2a1 1 0 1 1-2 0v-2a1 1 0 1 1 2 0"/></svg>
+                <span class="hidden lg:inline">明/暗</span>
+              </button>
+            </li>
+            <li>
+              <button id="print-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-primary/40 text-deep hover:bg-primary/20 focus:outline-none focus:ring-2 focus:ring-primary dark:text-[#E6E1DC] dark:border-white/10 dark:hover:bg-white/10" aria-label="打印导读 PDF">
+                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9V2h12v7M6 22v-5h12v5M4 9h16a2 2 0 0 1 2 2v4h-4v-3H6v3H2v-4a2 2 0 0 1 2-2Z"/></svg>
+                <span class="hidden lg:inline">打印</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero" class="relative isolate pt-24">
+      <div id="hero-bg" class="relative bg-[url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2400&auto=format&fit=crop')] bg-cover bg-center">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/40"></div>
+        <div class="relative mx-auto max-w-6xl px-4 py-20 md:py-28 text-white">
+          <h1 class="font-serif text-3xl md:text-5xl font-bold mb-4">路得记：忠诚与救赎的故事</h1>
+          <p class="text-base md:text-lg text-white/90 mb-6">从摩押到伯利恒，一段跨越民族与命运的旅程</p>
+
+          <div class="flex flex-wrap items-center gap-3 mb-8">
+            <span class="inline-flex items-center gap-2 bg-primary/90 text-deep px-3 py-1.5 rounded-full text-sm font-semibold">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="h-4 w-4"><path fill="currentColor" d="M10 2a6 6 0 0 0-6 6c0 4.418 6 10 6 10s6-5.582 6-10a6 6 0 0 0-6-6m0 8a2 2 0 1 1 0-4a2 2 0 0 1 0 4"/></svg>
+              忠诚 Hesed
+            </span>
+            <span class="inline-flex items-center gap-2 bg-white/90 text-deep px-3 py-1.5 rounded-full text-sm font-semibold">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="h-4 w-4"><path fill="currentColor" d="M11 17a1 1 0 0 1-1-1V6.414L7.707 8.707a1 1 0 0 1-1.414-1.414l4-4a1 1 0 0 1 1.414 0l4 4a1 1 0 0 1-1.414 1.414L11 6.414V16a1 1 0 0 1-1 1"/></svg>
+              救赎 Goel
+            </span>
+            <span class="inline-flex items-center gap-2 bg-secondary/80 text-white px-3 py-1.5 rounded-full text-sm font-semibold">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="h-4 w-4"><path fill="currentColor" d="M3 10a7 7 0 1 1 14 0v2a3 3 0 0 0 3 3H0a3 3 0 0 0 3-3z"/></svg>
+              眷顾 Providence
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="#overview" class="inline-flex items-center gap-2 bg-primary text-deep font-semibold px-4 py-2 rounded shadow hover:bg-[#c69266] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">快速导读</a>
+            <a href="#structure" class="inline-flex items-center gap-2 bg-white/90 text-deep font-semibold px-4 py-2 rounded hover:bg-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/60">章节结构</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 打印专用标题（屏幕隐藏，打印展示） -->
+    <section id="print-header" class="print-only hidden mx-auto max-w-6xl px-0 py-0">
+      <div>
+        <h1 class="font-serif text-3xl font-bold">路得记：忠诚与救赎的故事</h1>
+        <p class="mt-1">从摩押到伯利恒，一段跨越民族与命运的旅程</p>
+        <p class="mt-1 text-sm">关键词：Hesed（慈爱/忠诚）、Goel（救赎亲属）、眷顾（Providence）</p>
+      </div>
+    </section>
+
+    <main id="content">
+    <!-- 快速导读 -->
+    <section id="overview" class="mx-auto max-w-6xl px-4 py-14">
+      <header class="mb-6">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-deep dark:text-white">快速导读</h2>
+        <p class="text-secondary mt-1 text-sm dark:text-[#C7C7C7]">3–5 行概览，帮助你把握全书脉络</p>
+      </header>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <p>一句话：路得记记叙一位摩押女子以忠诚与信心归向以色列神，最终在神的眷顾下得到救赎，成为大卫乃至弥赛亚谱系的一环。</p>
+          <p><span class="font-semibold">关键词</span>：忠诚、怜悯、律法与恩典、外邦人纳入、家族救赎</p>
+          <p><span class="font-semibold">时间与地点</span>：士师时代末期；摩押 — 伯利恒</p>
+          <p><span class="font-semibold">人物</span>：拿俄米、路得、波阿斯</p>
+          <p><span class="font-semibold">核心信息</span>：Hesed（慈爱/忠诚）贯穿人物选择；Goel（救赎亲属）连接律法安排与恩典作为；看似偶然的“遇见”，在神的眷顾中转为必然的救赎与新生。</p>
+          <p><span class="font-semibold">阅读建议</span>：先通读全书（四章约15分钟），再按“人物—主题—结构”的次序细读；圈画出现“赎、恩、眷顾”等词语的经文作对比观察。</p>
+        </div>
+        <blockquote class="bg-white/70 border-l-4 border-primary p-5 rounded shadow-sm dark:bg-[#1b1f2a]/80 dark:border-white/10">
+          <p class="italic">在士师混乱的时代，一位摩押女子以忠诚紧紧跟随婆婆，走进伯利恒的田间与城门。她的故事温柔而坚定，像初熟的麦穗，见证神的眷顾与救赎。</p>
+        </blockquote>
+      </div>
+      <figure class="mt-6">
+        <img
+          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1200&auto=format&fit=crop"
+          srcset="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=600&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1200&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop 1600w"
+          sizes="(max-width: 768px) 100vw, 800px"
+          width="1200" height="675"
+          loading="lazy" decoding="async"
+          class="w-full rounded-lg shadow border border-primary/20 cursor-zoom-in hover:opacity-95"
+          alt="伯利恒的田间与麦穗意象"
+          data-local-src="images/wheat.jpg" data-lightbox="true"
+        />
+        <figcaption class="text-sm text-secondary mt-2">图：伯利恒田间（示意图）。外观仅作意象参考，可替换为你的本地图。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 主要人物 -->
+    <section id="characters" class="mx-auto max-w-6xl px-4 py-14">
+      <header class="mb-6">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-deep dark:text-white">主要人物</h2>
+      </header>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-white/80 rounded-lg p-6 shadow-sm border border-primary/20 dark:bg-[#1b1f2a]/80 dark:border-white/10">
+          <h3 class="font-serif text-xl font-bold mb-2">路得（Ruth）</h3>
+          <p>对婆婆拿俄米的坚定忠诚；以行动表达信心与勇敢。</p>
+          <ul class="list-disc pl-5 mt-2 space-y-1 text-[15px]">
+            <li>从“摩押女子”到“伯利恒妇人称赞”的身份转变</li>
+            <li>在田间勤劳拾穗，兼具谦卑与主动</li>
+            <li>在禾场提出赎买请求，合乎律法又满有智慧</li>
+          </ul>
+        </article>
+        <article class="bg-white/80 rounded-lg p-6 shadow-sm border border-primary/20 dark:bg-[#1b1f2a]/80 dark:border-white/10">
+          <h3 class="font-serif text-xl font-bold mb-2">拿俄米（Naomi）</h3>
+          <p>从苦涩到盼望的心路；见证神的眷顾。</p>
+          <ul class="list-disc pl-5 mt-2 space-y-1 text-[15px]">
+            <li>自称“玛拉”（苦）到被邻里称颂“有致赎者”</li>
+            <li>在痛苦中仍关怀儿媳前途，提示合宜路径</li>
+            <li>见证“空手而归”到“抱孙为证”的逆转</li>
+          </ul>
+        </article>
+        <article class="bg-white/80 rounded-lg p-6 shadow-sm border border-primary/20 dark:bg-[#1b1f2a]/80 dark:border-white/10">
+          <h3 class="font-serif text-xl font-bold mb-2">波阿斯（Boaz）</h3>
+          <p>近亲救赎者的形象，兼具仁慈与守法。</p>
+          <ul class="list-disc pl-5 mt-2 space-y-1 text-[15px]">
+            <li>田间的保护与供应，体现 Hesed 的慷慨精神</li>
+            <li>夜间保持敬畏与节制，保护路得名声</li>
+            <li>城门前依法公议，公开完成赎回手续</li>
+          </ul>
+        </article>
+      </div>
+      <div class="mt-6">
+        <div class="bg-white/60 rounded p-4 text-sm text-secondary dark:bg-[#1b1f2a]/60 dark:text-[#C7C7C7]">
+          <p class="font-semibold text-deep dark:text-[#E6E1DC] mb-1">次要人物</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>俄珥巴：选择归回本族，呈现不同的人生抉择</li>
+            <li>至近亲属：象征只守“法”不尽“情”的边界</li>
+            <li>伯利恒妇女们：成为见证与颂赞群体的合唱</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 背景与主题 -->
+    <section id="themes" class="mx-auto max-w-6xl px-4 py-14">
+      <header class="mb-6">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-deep dark:text-white">背景与主题</h2>
+      </header>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="font-serif text-lg font-semibold mb-2">历史背景</h3>
+          <p>士师时代“各人任意而行”，社会秩序与信仰衰微。</p>
+          <ul class="list-disc pl-5 mt-2 space-y-1 text-[15px]">
+            <li>饥荒促成迁徙：以利米勒一家移居摩押</li>
+            <li>跨文化婚姻：以色列人与摩押人的关系张力</li>
+            <li>归回伯利恒：从“空”到“满”的叙事伏笔</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-semibold mb-2">神学主题</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><span class="font-semibold">Hesed（慈爱/忠诚）</span>：超越律法底线的慷慨与连结，体现在路得与波阿斯身上。</li>
+            <li><span class="font-semibold">Goel（救赎亲属）</span>：田地赎回、继嗣婚、名分延续与产业保障，门口公议确保公义。</li>
+            <li><span class="font-semibold">普世性</span>：摩押女子因信被纳入计划，预表外邦人的福。</li>
+            <li><span class="font-semibold">眷顾与逆转</span>：从苦到甘、从空到满；人的“偶然”与神的“必然”。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="font-serif text-lg font-semibold mb-2">文学特色</h3>
+        <p>结构对称、伏笔呼应、对话细腻、场景转换清晰（田间—禾场—城门—家中）。</p>
+        <ul class="list-disc pl-5 mt-2 space-y-1 text-[15px]">
+          <li>关键词复现：归回、赎、恩典、名分</li>
+          <li>反转与对照：俄珥巴与路得；匿名至近亲属与波阿斯</li>
+          <li>渐进场景：田间的遇见 → 禾场的请求 → 城门的公议 → 家中的新生</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 章节结构概览 -->
+    <section id="structure" class="mx-auto max-w-6xl px-4 py-14">
+      <header class="mb-6">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-deep dark:text-white">章节结构概览（四章四幕）</h2>
+      </header>
+      <ol class="relative border-l-2 border-primary/60 ml-4 space-y-8 dark:border-white/10">
+        <li class="ml-6">
+          <span class="absolute -left-3 mt-1 h-6 w-6 rounded-full bg-primary text-deep flex items-center justify-center text-sm font-bold">1</span>
+          <h3 class="font-serif text-lg font-semibold">离开与归回</h3>
+          <p class="text-secondary">摩押到伯利恒；“你的国就是我的国，你的神就是我的神”。</p>
+          <ul class="list-disc pl-5 mt-1 space-y-1 text-[15px]">
+            <li>拿俄米经历丧夫丧子，决意归回本族本乡</li>
+            <li>路得以誓言表达归信与跟随，成信心路标</li>
+            <li>伯利恒妇女见证：昔日的“拿俄米”回来了</li>
+          </ul>
+        </li>
+        <li class="ml-6">
+          <span class="absolute -left-3 mt-1 h-6 w-6 rounded-full bg-primary text-deep flex items-center justify-center text-sm font-bold">2</span>
+          <h3 class="font-serif text-lg font-semibold">拾穗与遇见</h3>
+          <p class="text-secondary">在波阿斯田间的怜悯与保护。</p>
+          <ul class="list-disc pl-5 mt-1 space-y-1 text-[15px]">
+            <li>路得“恰巧”到波阿斯的田，伏笔神的眷顾</li>
+            <li>波阿斯加倍供应与保护，实践 Hesed</li>
+            <li>拿俄米认出至亲关系，燃起盼望</li>
+          </ul>
+        </li>
+        <li class="ml-6">
+          <span class="absolute -left-3 mt-1 h-6 w-6 rounded-full bg-primary text-deep flex items-center justify-center text-sm font-bold">3</span>
+          <h3 class="font-serif text-lg font-semibold">禾场之夜与请求救赎</h3>
+          <p class="text-secondary">路得主动、波阿斯应允。</p>
+          <ul class="list-disc pl-5 mt-1 space-y-1 text-[15px]">
+            <li>路得在覆盖衣襟之下求赎，象征保护与结合</li>
+            <li>波阿斯谨慎处理“更近亲”的优先权</li>
+            <li>夜间守护名誉，清晨差遣礼物回报</li>
+          </ul>
+        </li>
+        <li class="ml-6">
+          <span class="absolute -left-3 mt-1 h-6 w-6 rounded-full bg-primary text-deep flex items-center justify-center text-sm font-bold">4</span>
+          <h3 class="font-serif text-lg font-semibold">城门之议与家谱</h3>
+          <p class="text-secondary">合法赎回、俄备得出生、谱系连至大卫。</p>
+          <ul class="list-disc pl-5 mt-1 space-y-1 text-[15px]">
+            <li>城门公议，履行赎回程序，众人作证</li>
+            <li>俄备得出生，拿俄米怀抱孙子得安慰</li>
+            <li>家谱连至大卫，为弥赛亚谱系铺路</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 重点经文摘选 -->
+    <section id="verses" class="mx-auto max-w-6xl px-4 py-14">
+      <header class="mb-6">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-deep dark:text-white">重点经文摘选</h2>
+        <p class="text-secondary mt-1 text-sm dark:text-[#C7C7C7]">引文样式搭配一行注释</p>
+      </header>
+      <div class="grid md:grid-cols-2 gap-6">
+        <figure class="bg-white rounded-lg shadow-sm border border-primary/20 p-5 dark:bg-[#1b1f2a] dark:border-white/10">
+          <blockquote class="border-l-4 border-primary pl-4 text-[15px] italic dark:border-white/20">
+            “你往哪里去，我也往哪里去；你在哪里住宿，我也在那里住宿。”
+          </blockquote>
+          <figcaption class="mt-2 text-sm text-secondary dark:text-[#C7C7C7]">路得记 1:16 —— 忠诚的宣告</figcaption>
+          <p class="mt-1 text-xs text-secondary/90 dark:text-[#A7A7A7]">誓言包含归属、土地、神明与生死，显示全面委身。</p>
+        </figure>
+        <figure class="bg-white rounded-lg shadow-sm border border-primary/20 p-5 dark:bg-[#1b1f2a] dark:border-white/10">
+          <blockquote class="border-l-4 border-primary pl-4 text-[15px] italic dark:border-white/20">
+            “愿耶和华报答你所做的事，你来投靠祂的翅膀下，愿你满得祂的赏赐。”
+          </blockquote>
+          <figcaption class="mt-2 text-sm text-secondary dark:text-[#C7C7C7]">路得记 2:12 —— 在神翅膀下的眷顾</figcaption>
+          <p class="mt-1 text-xs text-secondary/90 dark:text-[#A7A7A7]">“翅膀下”与第3章的“衣襟覆盖”意象相呼应。</p>
+        </figure>
+        <figure class="bg-white rounded-lg shadow-sm border border-primary/20 p-5 dark:bg-[#1b1f2a] dark:border-white/10">
+          <blockquote class="border-l-4 border-primary pl-4 text-[15px] italic dark:border-white/20">
+            “我女啊，愿你蒙耶和华赐福；你末后的恩比先前更大。”
+          </blockquote>
+          <figcaption class="mt-2 text-sm text-secondary dark:text-[#C7C7C7]">路得记 3:10–11 —— 恩典超越</figcaption>
+          <p class="mt-1 text-xs text-secondary/90 dark:text-[#A7A7A7]">路得寻求的不只是个人归宿，而是家族名分的延续。</p>
+        </figure>
+        <figure class="bg-white rounded-lg shadow-sm border border-primary/20 p-5 dark:bg-[#1b1f2a] dark:border-white/10">
+          <blockquote class="border-l-4 border-primary pl-4 text-[15px] italic dark:border-white/20">
+            “耶和华没有撇弃你，使你今日有致赎的亲属。”
+          </blockquote>
+          <figcaption class="mt-2 text-sm text-secondary dark:text-[#C7C7C7]">路得记 4:14–17 —— 救赎与新生</figcaption>
+          <p class="mt-1 text-xs text-secondary/90 dark:text-[#A7A7A7]">拿俄米抱孙，成为全书“空与满”主题的具象结尾。</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 关键问题与思考 -->
+    <section id="questions" class="mx-auto max-w-6xl px-4 py-14">
+      <header class="mb-6">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-deep dark:text-white">关键问题与思考</h2>
+      </header>
+      <ul class="space-y-3 list-disc pl-5">
+        <li>忠诚如何在逆境中被选择与实践？</li>
+        <li>律法的边界与恩典的超越如何彼此成全？</li>
+        <li>我们如何在“田间的小事”中看见神的眷顾？</li>
+        <li>外邦人被接纳的主题，对今天的群体意味着什么？</li>
+        <li>你是否经历过从“空手”到“得着”的逆转？它如何发生？</li>
+        <li>当遵行律法的制度遇到具体处境，我们如何在真理中施行仁慈？</li>
+        <li>在资源有限的现实里，怎样活出 Hesed 的慷慨？</li>
+      </ul>
+    </section>
+
+    <!-- 地理与文化小知识（可折叠） -->
+    <section id="geoculture" class="mx-auto max-w-6xl px-4 py-14">
+      <header class="mb-6">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-deep dark:text-white">地理与文化小知识</h2>
+        <p class="text-secondary mt-1 text-sm dark:text-[#C7C7C7]">可折叠阅读，键盘与屏幕阅读器可访问</p>
+      </header>
+      <div class="space-y-3">
+        <details class="bg-white/80 rounded-md border border-primary/20 p-4 group dark:bg-[#1b1f2a]/80 dark:border-white/10">
+          <summary class="cursor-pointer font-semibold focus:outline-none focus:ring-2 focus:ring-primary rounded">摩押与伯利恒的地理位置与路程</summary>
+          <div class="mt-2 text-secondary">
+            <ul class="list-disc pl-5 space-y-1">
+              <li>摩押在约旦河以东，高原干热；伯利恒位于犹大山区</li>
+              <li>步行需多日行程，经过约旦河谷与起伏山路</li>
+              <li>迁徙不仅是地理转移，也是信仰与身份的跨越</li>
+            </ul>
+          </div>
+        </details>
+        <details class="bg-white/80 rounded-md border border-primary/20 p-4 group dark:bg-[#1b1f2a]/80 dark:border-white/10">
+          <summary class="cursor-pointer font-semibold focus:outline-none focus:ring-2 focus:ring-primary rounded">拾穗制度（利未记背景）</summary>
+          <div class="mt-2 text-secondary">
+            <ul class="list-disc pl-5 space-y-1">
+              <li>不可割尽稻角、不可拾尽遗落（利19:9–10；23:22）</li>
+              <li>为贫寒者与寄居者保留生计空间</li>
+              <li>波阿斯按律加恩：允许同伴保护与额外供应</li>
+            </ul>
+          </div>
+        </details>
+        <details class="bg-white/80 rounded-md border border-primary/20 p-4 group dark:bg-[#1b1f2a]/80 dark:border-white/10">
+          <summary class="cursor-pointer font-semibold focus:outline-none focus:ring-2 focus:ring-primary rounded">继嗣婚与救赎亲属</summary>
+          <div class="mt-2 text-secondary">
+            <ul class="list-disc pl-5 space-y-1">
+              <li>田地赎回与释放年（利25），保障家族土地不致流失</li>
+              <li>兄弟娶寡（申25:5–10）以立后嗣，延续名分</li>
+              <li>城门公议、公证见证，避免私相授受的纷争</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <figure>
+          <img
+            src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop"
+            srcset="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=600&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop 1200w"
+            sizes="(max-width: 768px) 100vw, 600px"
+            width="1200" height="675"
+            loading="lazy" decoding="async"
+            class="w-full rounded-lg shadow border border-primary/20 cursor-zoom-in hover:opacity-95"
+            alt="摩押至伯利恒的路线意象：跨越田野与山岭"
+            data-local-src="images/route.jpg" data-lightbox="true"
+          />
+          <figcaption class="text-sm text-secondary mt-2">图：摩押—伯利恒的迁徙意象（示意）。</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="https://images.unsplash.com/photo-1529078155058-5d716f45d604?q=80&w=1200&auto=format&fit=crop"
+            srcset="https://images.unsplash.com/photo-1529078155058-5d716f45d604?q=80&w=600&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1529078155058-5d716f45d604?q=80&w=1200&auto=format&fit=crop 1200w"
+            sizes="(max-width: 768px) 100vw, 600px"
+            width="1200" height="675"
+            loading="lazy" decoding="async"
+            class="w-full rounded-lg shadow border border-primary/20 cursor-zoom-in hover:opacity-95"
+            alt="古城门意象，用于公议与见证的空间"
+            data-local-src="images/gate.jpg" data-lightbox="true"
+          />
+          <figcaption class="text-sm text-secondary mt-2">图：古城门（示意），波阿斯完成赎回之处。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 家谱与宏大叙事关联 -->
+    <section id="genealogy" class="mx-auto max-w-6xl px-4 py-14">
+      <header class="mb-6">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-deep dark:text-white">家谱与宏大叙事关联</h2>
+      </header>
+      <div class="flex flex-wrap items-center gap-2 bg-white/70 rounded p-4 border border-primary/20 dark:bg-[#1b1f2a]/70 dark:border-white/10">
+        <span class="font-semibold">波阿斯</span>
+        <span aria-hidden="true" class="text-secondary">→</span>
+        <span class="font-semibold">路得</span>
+        <span aria-hidden="true" class="text-secondary">→</span>
+        <span class="font-semibold">俄备得</span>
+        <span aria-hidden="true" class="text-secondary">→</span>
+        <span class="font-semibold">耶西</span>
+        <span aria-hidden="true" class="text-secondary">→</span>
+        <span class="font-semibold">大卫</span>
+      </div>
+      <p class="mt-4 text-secondary dark:text-[#C7C7C7]">新约呼应：马太福音家谱记载外邦女子被纳入救赎历史，显明神计划的普世性。</p>
+      <p class="mt-2">新约家谱中，外邦女子如喇合、路得被记名，预示救恩临到万民。</p>
+      <p class="mt-1">主题总结：小人物的忠诚在神的宏大计划中被纪念。</p>
+    </section>
+
+    <!-- 延伸阅读与资源 -->
+    <section id="resources" class="mx-auto max-w-6xl px-4 py-14">
+      <header class="mb-6">
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-deep dark:text-white">延伸阅读与资源</h2>
+      </header>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><a class="text-secondary underline hover:text-deep dark:text-[#C7C7C7] dark:hover:text-white" target="_blank" rel="noopener" href="#">原文与多译本（占位）</a> —— 和合本、新译本、ESV、NET</li>
+        <li><a class="text-secondary underline hover:text-deep dark:text-[#C7C7C7] dark:hover:text-white" target="_blank" rel="noopener" href="#">注释书/讲解（占位）</a> —— Kidner、Hubbard、Block 等</li>
+        <li><a class="text-secondary underline hover:text-deep dark:text-[#C7C7C7] dark:hover:text-white" target="_blank" rel="noopener" href="#">主题视频与导图（占位）</a> —— BibleProject：Ruth</li>
+        <li><a class="text-secondary underline hover:text-deep dark:text-[#C7C7C7] dark:hover:text-white" target="_blank" rel="noopener" href="#">历史地理（占位）</a> —— 伯利恒考古、古近东城门制度</li>
+      </ul>
+    </section>
+
+    </main>
+    <!-- 页脚 -->
+    <footer class="border-t border-primary/20 bg-white/70 dark:bg-[#0f1115]/60 dark:border-white/10">
+      <div class="mx-auto max-w-6xl px-4 py-8 text-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <p class="text-secondary dark:text-[#C7C7C7]">© 2025 路得记导读 · v1.0.0</p>
+        <a class="underline text-secondary hover:text-deep dark:text-[#C7C7C7] dark:hover:text-white" href="#" aria-label="反馈与联系">反馈与联系</a>
+      </div>
+    </footer>
+
+    <!-- 灯箱（Lightbox） -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图" class="no-print fixed inset-0 z-50 hidden">
+      <div class="absolute inset-0 bg-black/80"></div>
+      <div class="relative h-full w-full flex items-center justify-center p-4">
+        <figure class="relative max-w-[90vw]">
+          <img id="lightbox-img" alt="大图预览" class="max-h-[90vh] rounded shadow" />
+          <figcaption id="lightbox-caption" class="mt-2 text-white/80 text-sm text-center"></figcaption>
+          <button id="lightbox-close" class="absolute -top-3 -right-3 bg-white text-deep rounded-full p-2 shadow focus:outline-none focus:ring-2 focus:ring-primary" aria-label="关闭大图">
+            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59L7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12L5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/></svg>
+          </button>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Scrollspy / 辅助交互脚本（原生 JS） -->
+    <script>
+      (function() {
+        const navLinks = Array.from(document.querySelectorAll('#main-nav .nav-link'));
+        const sectionIds = navLinks.map(a => a.getAttribute('href')).filter(Boolean).map(h => h.replace('#',''));
+        const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+        function setActive(id) {
+          navLinks.forEach(a => {
+            const isActive = a.getAttribute('href') === '#' + id;
+            a.classList.toggle('text-secondary', isActive);
+            a.classList.toggle('font-semibold', isActive);
+            a.setAttribute('aria-current', isActive ? 'true' : 'false');
+          });
+        }
+
+        if ('IntersectionObserver' in window && sections.length) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          }, { rootMargin: '-50% 0px -40% 0px', threshold: 0.1 });
+          sections.forEach(sec => observer.observe(sec));
+        }
+
+        // 初次根据 hash 设置
+        if (location.hash) {
+          const id = location.hash.replace('#','');
+          if (sectionIds.includes(id)) setActive(id);
+        }
+
+        // 主题切换
+        const toggleBtn = document.getElementById('theme-toggle');
+        function applyTheme(isDark) {
+          document.documentElement.classList.toggle('dark', isDark);
+          try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#0f1115' : '#D4A373');
+          if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(isDark));
+        }
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            const isDark = !document.documentElement.classList.contains('dark');
+            applyTheme(isDark);
+          });
+        }
+        // 打印按钮
+        const printBtn = document.getElementById('print-btn');
+        if (printBtn) {
+          printBtn.addEventListener('click', () => {
+            try { window.print(); } catch (e) {}
+          });
+        }
+        // 跟随系统变化
+        try {
+          const mql = window.matchMedia('(prefers-color-scheme: dark)');
+          mql.addEventListener('change', (e) => {
+            const stored = localStorage.getItem('theme');
+            if (!stored) applyTheme(e.matches);
+          });
+        } catch (e) {}
+
+        // Hero 背景优先本地图片
+        const heroBg = document.getElementById('hero-bg');
+        if (heroBg) {
+          const localSrc = 'images/hero.jpg';
+          const test = new Image();
+          test.onload = () => { heroBg.style.backgroundImage = `url('${localSrc}')`; };
+          test.onerror = () => {};
+          test.src = localSrc;
+        }
+
+        // 内容图片：若存在本地替代图，则优先使用
+        document.querySelectorAll('img[data-local-src]').forEach((img) => {
+          const local = img.getAttribute('data-local-src');
+          if (!local) return;
+          const probe = new Image();
+          probe.onload = () => { img.src = local; };
+          probe.src = local;
+        });
+      })();
+    </script>
+  </body>
+  </html>
+
+
